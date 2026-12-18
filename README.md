@@ -69,7 +69,7 @@ This is what your README tells them, with your package's name and extensions in 
 Every project installs TypeScript 7.1, registers the mapper in its `tsconfig.json`, and runs tsc with `--runExternalCode`, which content mappers require:
 
 ```sh
-npm install --save-dev typescript@next
+npm install --save-dev typescript
 ```
 
 ```jsonc
@@ -79,7 +79,7 @@ npm install --save-dev typescript@next
 }
 ```
 
-The package names the extensions it maps, so the entry doesn't list them. That needs a TypeScript nightly from 2026-11-12 or later. With an older 7.1, `7.1.0-beta` included, the entry lists them: `{ "package": "my-content-mapper", "extensions": [".ini"] }`. An entry that lists them replaces the package's list.
+The package names the extensions it maps, so the entry doesn't list them. To replace the package's list, set `extensions` on the entry: `{ "package": "my-content-mapper", "extensions": [".ini"] }`.
 
 In VS Code or Cursor, install the TypeScript 7 extension (`TypeScriptTeam.native-preview`), point it at the project's TypeScript, whose version has content mappers, and trust the workspace, the only kind in which it runs them:
 
@@ -165,7 +165,7 @@ Each host takes a different kind of thing: Vite a plugin object, webpack a loade
 
 ## Requirements and limits
 
-- Node 22.18 or later, or Bun, to load or bundle the files; TypeScript 7.1 or later, installed as `typescript@next` until 7.1 is released. The content mapper protocol is new and may still change.
+- Node 22.18 or later (or Bun) to load or bundle the files, and TypeScript 7.1 or later. The content mapper protocol is new and may still change.
 - tsc gives a mapped file the module format of its package, as it does a `.ts` file, while every runtime loads it as an ES module. In a package without `"type": "module"`, an `.mts` file that imports one is typed as importing CommonJS, so its default import is the whole module. Give the package `"type": "module"` for that.
 - It suits formats whose module can be written as code: data files, query languages, schemas. It doesn't suit component frameworks (Vue, Svelte, Astro, MDX), whose type-checking output isn't runnable code; their runtime needs their own compiler.
 - The kit sends tsc no span mappings between the file and the code. [ts-content-mapper](https://github.com/sxzz/ts-content-mapper) has a builder for them.
